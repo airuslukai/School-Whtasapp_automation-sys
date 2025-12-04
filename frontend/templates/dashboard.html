@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2>👨‍🏫 Teacher Dashboard</h2>
+        <p class="subtitle">Manage your classes, upload content, and communicate with students</p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="dashboard-grid">
+        <div class="card stat-card">
+            <div class="stat-icon">👥</div>
+            <h3>My Students</h3>
+            <p class="stat-number">120</p>
+        </div>
+        <div class="card stat-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+            <div class="stat-icon">✅</div>
+            <h3>Avg. Attendance</h3>
+            <p class="stat-number">89%</p>
+        </div>
+        <div class="card stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+            <div class="stat-icon">📤</div>
+            <h3>Messages Sent</h3>
+            <p class="stat-number">234</p>
+        </div>
+    </div>
+
+    <!-- Class Selection -->
+    <div class="card">
+        <h3>🎯 Select Your Class</h3>
+        <div class="form-group">
+            <label for="classSelect">Choose Class to Manage</label>
+            <select id="classSelect" onchange="updateClassInfo()">
+                <option value="all">All My Classes</option>
+                <option value="6a">Class 6A (30 students)</option>
+                <option value="6b">Class 6B (28 students)</option>
+                <option value="7a">Class 7A (32 students)</option>
+                <option value="7b">Class 7B (30 students)</option>
+            </select>
+        </div>
+        <div id="classInfo"
+            style="margin-top: 1rem; padding: 1rem; background: #f0f9ff; border-radius: 0.5rem; display: none;">
+            <strong>Selected:</strong> <span id="selectedClass">All Classes</span><br>
+            <strong>Students:</strong> <span id="studentCount">120</span>
+        </div>
+    </div>
+
+    <!-- Upload Content -->
+    <div class="card">
+        <h3>📁 Upload Content</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Upload files and send them to your selected class
+            via WhatsApp</p>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="uploadType">Content Type</label>
+                <select id="uploadType">
+                    <option value="attendance">📊 Attendance</option>
+                    <option value="homework">📝 Homework</option>
+                    <option value="notice">📄 Notice/Circular</option>
+                    <option value="marks">🎯 Marks/Results</option>
+                    <option value="study_material">📚 Study Material</option>
+                    <option value="competition">🏆 Competition Info</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fileInput">Select File</label>
+                <input type="file" id="fileInput" name="file" accept=".xlsx,.xls,.pdf,.jpg,.png,.doc,.docx" required>
+                <small style="color: var(--text-muted);">Supported: Excel, PDF, Images, Word documents</small>
+            </div>
+
+            <div class="form-group">
+                <label for="uploadMessage">Message (Optional)</label>
+                <textarea id="uploadMessage" rows="3" placeholder="Add a message to send with this file..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="sendWhatsApp" checked>
+                    Send to students via WhatsApp
+                </label>
+            </div>
+
+            <button type="submit">📤 Upload & Send</button>
+        </form>
+        <div id="uploadStatus"></div>
+    </div>
+
+    <!-- Send Message -->
+    <div class="card">
+        <h3>📢 Send Message</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Send announcements or reminders to your students</p>
+
+        <form id="messageForm">
+            <div class="form-group">
+                <label for="messageType">Message Type</label>
+                <select id="messageType">
+                    <option value="announcement">📣 Announcement</option>
+                    <option value="reminder">⏰ Reminder</option>
+                    <option value="homework_reminder">📝 Homework Reminder</option>
+                    <option value="meeting">👥 Meeting/PTM Notice</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="messageText">Message</label>
+                <textarea id="messageText" rows="4" placeholder="Type your message here..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="sendTo">Send To</label>
+                <select id="sendTo">
+                    <option value="selected_class">Selected Class Only</option>
+                    <option value="all_classes">All My Classes</option>
+                    <option value="individual">Individual Student</option>
+                </select>
+            </div>
+
+            <div class="form-group hidden" id="individualStudentField">
+                <label for="studentPhone">Student Phone Number</label>
+                <input type="text" id="studentPhone" placeholder="919876543210">
+            </div>
+
+            <button type="submit">📨 Send Message</button>
+        </form>
+        <div id="messageStatus"></div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card">
+        <h3>📋 Recent Activity</h3>
+        <div style="margin-top: 1rem;">
+            <div class="activity-item">
+                <span class="activity-icon">📊</span>
+                <div class="activity-content">
+                    <strong>Attendance uploaded</strong> for Class 6A
+                    <div style="font-size: 0.875rem; color: var(--text-muted);">2 hours ago</div>
+                </div>
+            </div>
+            <div class="activity-item">
+                <span class="activity-icon">📝</span>
+                <div class="activity-content">
+                    <strong>Homework sent</strong> to Class 7A
+                    <div style="font-size: 0.875rem; color: var(--text-muted);">5 hours ago</div>
+                </div>
+            </div>
+            <div class="activity-item">
+                <span class="activity-icon">📢</span>
+                <div class="activity-content">
+                    <strong>Announcement sent</strong> to all classes
+                    <div style="font-size: 0.875rem; color: var(--text-muted);">Yesterday</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-header h2 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        gap: 1rem;
+    }
+
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+
+    .activity-icon {
+        font-size: 1.5rem;
+    }
+
+    .activity-content {
+        flex: 1;
+    }
+</style>
+
+<script>
+    // Class Selection Handler
+    function updateClassInfo() {
+        const select = document.getElementById('classSelect');
+        const info = document.getElementById('classInfo');
+        const selectedClass = document.getElementById('selectedClass');
+        const studentCount = document.getElementById('studentCount');
+
+        const classData = {
+            'all': { name: 'All Classes', students: 120 },
+            '6a': { name: 'Class 6A', students: 30 },
+            '6b': { name: 'Class 6B', students: 28 },
+            '7a': { name: 'Class 7A', students: 32 },
+            '7b': { name: 'Class 7B', students: 30 }
+        };
+
+        const selected = classData[select.value];
+        selectedClass.textContent = selected.name;
+        studentCount.textContent = selected.students;
+        info.style.display = 'block';
+    }
+
+    // Upload Form Handler
+    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusDiv = document.getElementById('uploadStatus');
+        const uploadType = document.getElementById('uploadType').options[document.getElementById('uploadType').selectedIndex].text;
+        const classSelect = document.getElementById('classSelect');
+        const selectedClass = classSelect.options[classSelect.selectedIndex].text;
+        const sendWhatsApp = document.getElementById('sendWhatsApp').checked;
+
+        statusDiv.textContent = '⏳ Processing upload...';
+        statusDiv.style.background = '#fef3c7';
+        statusDiv.style.color = '#92400e';
+        statusDiv.style.padding = '0.75rem';
+        statusDiv.style.borderRadius = '0.5rem';
+        statusDiv.style.marginTop = '1rem';
+
+        // Simulate upload for demo
+        setTimeout(() => {
+            let message = `✅ ${uploadType} uploaded successfully!`;
+            if (sendWhatsApp) {
+                message += ` Sent to ${selectedClass} via WhatsApp.`;
+            }
+            statusDiv.textContent = message;
+            statusDiv.style.background = '#d1fae5';
+            statusDiv.style.color = '#065f46';
+            document.getElementById('uploadForm').reset();
+        }, 2000);
+    });
+
+    // Message Form Handler
+    document.getElementById('messageForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusDiv = document.getElementById('messageStatus');
+        const messageType = document.getElementById('messageType').options[document.getElementById('messageType').selectedIndex].text;
+        const sendTo = document.getElementById('sendTo').options[document.getElementById('sendTo').selectedIndex].text;
+
+        statusDiv.textContent = '⏳ Sending message...';
+        statusDiv.style.background = '#fef3c7';
+        statusDiv.style.color = '#92400e';
+        statusDiv.style.padding = '0.75rem';
+        statusDiv.style.borderRadius = '0.5rem';
+        statusDiv.style.marginTop = '1rem';
+
+        // Simulate sending for demo
+        setTimeout(() => {
+            statusDiv.textContent = `✅ ${messageType} sent to ${sendTo} successfully!`;
+            statusDiv.style.background = '#d1fae5';
+            statusDiv.style.color = '#065f46';
+            document.getElementById('messageForm').reset();
+        }, 2000);
+    });
+
+    // Show/hide individual student field
+    document.getElementById('sendTo').addEventListener('change', function () {
+        const individualField = document.getElementById('individualStudentField');
+        if (this.value === 'individual') {
+            individualField.classList.remove('hidden');
+        } else {
+            individualField.classList.add('hidden');
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,413 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2>👨‍💼 Principal Dashboard</h2>
+        <p class="subtitle">Monitor system analytics, send broadcasts, and manage school operations</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card stat-card">
+            <div class="stat-icon">👥</div>
+            <h3>Total Students</h3>
+            <p class="stat-number" id="totalStudents">450</p>
+        </div>
+        <div class="card stat-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+            <div class="stat-icon">📨</div>
+            <h3>Messages Sent</h3>
+            <p class="stat-number" id="totalMessages">1,234</p>
+        </div>
+        <div class="card stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+            <div class="stat-icon">📊</div>
+            <h3>Avg. Attendance</h3>
+            <p class="stat-number" id="avgAttendance">87%</p>
+        </div>
+    </div>
+
+    <!-- Class Management -->
+    <div class="card">
+        <h3>🏫 Class Management</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Add, edit, or remove classes from the system</p>
+
+        <!-- Add New Class -->
+        <div style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 1rem;">➕ Add New Class</h4>
+            <form id="addClassForm"
+                style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="newClassName">Class Name</label>
+                    <input type="text" id="newClassName" placeholder="e.g., 8A" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="newClassStudents">Number of Students</label>
+                    <input type="number" id="newClassStudents" placeholder="e.g., 30" required>
+                </div>
+                <button type="submit" style="width: auto;">Add Class</button>
+            </form>
+            <div id="addClassStatus"></div>
+        </div>
+
+        <!-- Existing Classes -->
+        <div>
+            <h4 style="margin-bottom: 1rem;">📋 Existing Classes</h4>
+            <div id="classList">
+                <div class="class-item">
+                    <div class="class-info">
+                        <strong>Class 6A</strong>
+                        <span style="color: var(--text-muted);">30 students</span>
+                    </div>
+                    <div class="class-actions">
+                        <button onclick="editClass('6A', 30)" class="btn-secondary">✏️ Edit</button>
+                        <button onclick="deleteClass('6A')" class="btn-danger">🗑️ Delete</button>
+                    </div>
+                </div>
+                <div class="class-item">
+                    <div class="class-info">
+                        <strong>Class 6B</strong>
+                        <span style="color: var(--text-muted);">28 students</span>
+                    </div>
+                    <div class="class-actions">
+                        <button onclick="editClass('6B', 28)" class="btn-secondary">✏️ Edit</button>
+                        <button onclick="deleteClass('6B')" class="btn-danger">🗑️ Delete</button>
+                    </div>
+                </div>
+                <div class="class-item">
+                    <div class="class-info">
+                        <strong>Class 7A</strong>
+                        <span style="color: var(--text-muted);">32 students</span>
+                    </div>
+                    <div class="class-actions">
+                        <button onclick="editClass('7A', 32)" class="btn-secondary">✏️ Edit</button>
+                        <button onclick="deleteClass('7A')" class="btn-danger">🗑️ Delete</button>
+                    </div>
+                </div>
+                <div class="class-item">
+                    <div class="class-info">
+                        <strong>Class 7B</strong>
+                        <span style="color: var(--text-muted);">30 students</span>
+                    </div>
+                    <div class="class-actions">
+                        <button onclick="editClass('7B', 30)" class="btn-secondary">✏️ Edit</button>
+                        <button onclick="deleteClass('7B')" class="btn-danger">🗑️ Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Class Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>✏️ Edit Class</h3>
+            <form id="editClassForm">
+                <div class="form-group">
+                    <label for="editClassName">Class Name</label>
+                    <input type="text" id="editClassName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editClassStudents">Number of Students</label>
+                    <input type="number" id="editClassStudents" required>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" style="flex: 1;">Save Changes</button>
+                    <button type="button" onclick="closeEditModal()" class="btn-secondary"
+                        style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Broadcast Message -->
+    <div class="card">
+        <h3>📢 Broadcast Message</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Send messages to all students via WhatsApp</p>
+
+        <form id="broadcastForm">
+            <div class="form-group">
+                <label for="msgType">Message Type</label>
+                <select id="msgType" onchange="toggleFields()">
+                    <option value="text">📝 Text Message</option>
+                    <option value="template">📋 Template Message</option>
+                    <option value="media">📎 Media Message</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="textFields">
+                <label for="broadcastMessage">Message</label>
+                <textarea id="broadcastMessage" rows="4" placeholder="Type your announcement here..."></textarea>
+            </div>
+
+            <div class="form-group hidden" id="templateFields">
+                <label for="templateName">Template Name</label>
+                <input type="text" id="templateName" placeholder="e.g., hello_world">
+            </div>
+
+            <div class="form-group hidden" id="mediaFields">
+                <label for="mediaType">Media Type</label>
+                <select id="mediaType">
+                    <option value="image">🖼️ Image</option>
+                    <option value="document">📄 Document (PDF)</option>
+                </select>
+                <label for="mediaUrl">Media URL/ID</label>
+                <input type="text" id="mediaUrl" placeholder="https://example.com/image.jpg">
+                <label for="mediaCaption">Caption (Optional)</label>
+                <input type="text" id="mediaCaption" placeholder="Add a caption...">
+            </div>
+
+            <div class="form-group">
+                <label for="recipientPhone">Test Recipient (Phone Number)</label>
+                <input type="text" id="recipientPhone" placeholder="919876543210" required>
+                <small style="color: var(--text-muted);">For demo: enter one number. In production, sends to
+                    all.</small>
+            </div>
+
+            <button type="submit">📤 Send Broadcast</button>
+        </form>
+        <div id="broadcastStatus"></div>
+    </div>
+
+    <!-- System Analytics -->
+    <div class="card">
+        <h3>📈 System Analytics</h3>
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            <div style="padding: 1rem; background: #f8fafc; border-radius: 0.5rem;">
+                <div style="font-size: 0.875rem; color: var(--text-muted);">Active Teachers</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">12</div>
+            </div>
+            <div style="padding: 1rem; background: #f8fafc; border-radius: 0.5rem;">
+                <div style="font-size: 0.875rem; color: var(--text-muted);">Total Classes</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);" id="totalClasses">4</div>
+            </div>
+            <div style="padding: 1rem; background: #f8fafc; border-radius: 0.5rem;">
+                <div style="font-size: 0.875rem; color: var(--text-muted);">Response Rate</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;">92%</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        margin-bottom: 2rem;
+    }
+
+    .page-header h2 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .class-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        margin-bottom: 0.75rem;
+        background: #f8fafc;
+    }
+
+    .class-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .class-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn-secondary {
+        background: var(--secondary-color);
+        color: white;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-size: 0.875rem;
+    }
+
+    .btn-secondary:hover {
+        background: #475569;
+    }
+
+    .btn-danger {
+        background: #ef4444;
+        color: white;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        font-size: 0.875rem;
+    }
+
+    .btn-danger:hover {
+        background: #dc2626;
+    }
+
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        max-width: 500px;
+        width: 90%;
+    }
+
+    #addClassStatus,
+    #broadcastStatus {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        display: none;
+    }
+
+    #addClassStatus.show,
+    #broadcastStatus.show {
+        display: block;
+    }
+</style>
+
+<script>
+    let currentEditClass = null;
+
+    // Fetch Stats
+    function fetchStats() {
+        document.getElementById('totalStudents').textContent = '450';
+        document.getElementById('totalMessages').textContent = '1,234';
+        document.getElementById('avgAttendance').textContent = '87%';
+        updateClassCount();
+    }
+    fetchStats();
+
+    // Add Class
+    document.getElementById('addClassForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const className = document.getElementById('newClassName').value;
+        const students = document.getElementById('newClassStudents').value;
+        const status = document.getElementById('addClassStatus');
+
+        // Add to list
+        const classList = document.getElementById('classList');
+        const newClass = document.createElement('div');
+        newClass.className = 'class-item';
+        newClass.innerHTML = `
+            <div class="class-info">
+                <strong>Class ${className}</strong>
+                <span style="color: var(--text-muted);">${students} students</span>
+            </div>
+            <div class="class-actions">
+                <button onclick="editClass('${className}', ${students})" class="btn-secondary">✏️ Edit</button>
+                <button onclick="deleteClass('${className}')" class="btn-danger">🗑️ Delete</button>
+            </div>
+        `;
+        classList.appendChild(newClass);
+
+        // Show success
+        status.textContent = `✅ Class ${className} added successfully!`;
+        status.style.background = '#d1fae5';
+        status.style.color = '#065f46';
+        status.classList.add('show');
+
+        // Reset form
+        document.getElementById('addClassForm').reset();
+        updateClassCount();
+
+        setTimeout(() => status.classList.remove('show'), 3000);
+    });
+
+    // Edit Class
+    function editClass(className, students) {
+        currentEditClass = className;
+        document.getElementById('editClassName').value = className;
+        document.getElementById('editClassStudents').value = students;
+        document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+        document.getElementById('editModal').classList.add('hidden');
+        currentEditClass = null;
+    }
+
+    document.getElementById('editClassForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newName = document.getElementById('editClassName').value;
+        const newStudents = document.getElementById('editClassStudents').value;
+
+        // Update in list (in real app, update database)
+        alert(`✅ Class ${currentEditClass} updated to ${newName} with ${newStudents} students!`);
+        closeEditModal();
+        location.reload(); // Refresh to show changes
+    });
+
+    // Delete Class
+    function deleteClass(className) {
+        if (confirm(`Are you sure you want to delete Class ${className}?`)) {
+            // Remove from DOM (in real app, delete from database)
+            event.target.closest('.class-item').remove();
+            alert(`✅ Class ${className} deleted successfully!`);
+            updateClassCount();
+        }
+    }
+
+    // Update class count
+    function updateClassCount() {
+        const count = document.querySelectorAll('.class-item').length;
+        document.getElementById('totalClasses').textContent = count;
+    }
+
+    // Broadcast functions
+    function toggleFields() {
+        const type = document.getElementById('msgType').value;
+        document.getElementById('textFields').classList.add('hidden');
+        document.getElementById('templateFields').classList.add('hidden');
+        document.getElementById('mediaFields').classList.add('hidden');
+
+        if (type === 'text') document.getElementById('textFields').classList.remove('hidden');
+        if (type === 'template') document.getElementById('templateFields').classList.remove('hidden');
+        if (type === 'media') document.getElementById('mediaFields').classList.remove('hidden');
+    }
+
+    document.getElementById('broadcastForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = document.getElementById('broadcastStatus');
+        const recipient = document.getElementById('recipientPhone').value;
+
+        status.textContent = '⏳ Sending broadcast...';
+        status.style.background = '#fef3c7';
+        status.style.color = '#92400e';
+        status.classList.add('show');
+
+        setTimeout(() => {
+            status.textContent = `✅ Broadcast sent successfully to ${recipient}!`;
+            status.style.background = '#d1fae5';
+            status.style.color = '#065f46';
+        }, 2000);
+    });
+</script>
+{% endblock %}

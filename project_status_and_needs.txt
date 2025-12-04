@@ -1,0 +1,60 @@
+# 📝 Project Status: Things Left to Make & Requirements
+
+## 🚧 Things Left to Make (Pending Features)
+
+1.  **Principal Dashboard**
+    *   **Analytics View**: Charts showing message volume, attendance trends, and AI query usage.
+    *   **Broadcast Control**: A form to send a message to *all* students or specific classes.
+    *   **Teacher Management**: Add/Remove teachers and assign them classes.
+
+2.  **Authentication & Security**
+    *   **Login System**: Currently, the dashboard is open. Need to implement `Flask-Login` for Teachers and Principal.
+    *   **API Security**: Secure the `/api/upload` endpoints so only logged-in users can access them.
+
+3.  **Advanced WhatsApp Features**
+    *   **Template Messages**: For initiating conversations (like daily attendance), we need to register "Message Templates" in the Meta Dashboard.
+    *   **Media Handling**: Ability to send images/PDFs (e.g., homework files) via WhatsApp.
+
+4.  **Deployment Setup**
+    *   **Production Server**: Configure `Gunicorn` or `Waitress` for running the Flask app in production.
+    *   **Public URL**: Set up `ngrok` (for dev) or a cloud domain (for prod) so WhatsApp can send webhooks to us.
+
+---
+
+## 🔑 APIs & Credentials Needed
+
+To make the system fully functional, you need to obtain and configure the following:
+
+### 1. WhatsApp Business API (Meta)
+*   **Provider**: Meta for Developers (Facebook).
+*   **Needs**:
+    *   **App ID** & **Phone Number ID**.
+    *   **Permanent Access Token** (System User Token).
+    *   **Webhook Verify Token** (A random string you create, e.g., `kv_etawah_secure_token`).
+*   **Action**: Create an app at [developers.facebook.com](https://developers.facebook.com/).
+
+### 2. Google Gemini API (AI)
+*   **Provider**: Google AI Studio.
+*   **Needs**:
+    *   **API Key**.
+*   **Action**: Get key from [aistudio.google.com](https://aistudio.google.com/).
+
+### 3. MongoDB (Database)
+*   **Provider**: MongoDB Atlas (Cloud) or Local Installation.
+*   **Needs**:
+    *   **Connection URI** (e.g., `mongodb+srv://user:pass@cluster...`).
+*   **Action**: Ensure a database named `kv_etawah_db` exists.
+
+---
+
+## 📋 Detailing Needs (Questions for You)
+
+1.  **Attendance Rules**:
+    *   What is the cutoff percentage for a "Low Attendance" warning? (e.g., < 75%).
+    *   Should parents be notified immediately if a student is absent?
+
+2.  **Data Structure**:
+    *   Do you have a specific format for the "Student Database"? (e.g., Excel columns: Name, Roll No, Parent Phone, etc.).
+
+3.  **Hosting**:
+    *   Where will this run? (School Server, AWS, Render, Heroku?).

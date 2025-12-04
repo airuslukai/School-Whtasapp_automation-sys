@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Download Templates - KV Etawah</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 3rem;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .template-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .template-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .template-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .template-card h3 {
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+
+        .template-card p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e5e7eb;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📥 Download Templates</h1>
+        <p class="subtitle">Pre-formatted Excel templates for KV Etawah WhatsApp Automation System</p>
+
+        <div class="template-grid">
+            <div class="template-card">
+                <div class="template-icon">📊</div>
+                <h3>Attendance Template</h3>
+                <p>Track daily/monthly student attendance with auto-calculation</p>
+                <a href="./templates/attendance_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+
+            <div class="template-card">
+                <div class="template-icon">🎯</div>
+                <h3>Marks Template</h3>
+                <p>Record test results, grades, and subject-wise marks</p>
+                <a href="./templates/marks_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+
+            <div class="template-card">
+                <div class="template-icon">📝</div>
+                <h3>Homework Template</h3>
+                <p>Assign and track homework with due dates</p>
+                <a href="./templates/homework_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+
+            <div class="template-card">
+                <div class="template-icon">📄</div>
+                <h3>Notice Template</h3>
+                <p>Send circulars and important announcements</p>
+                <a href="./templates/notice_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+
+            <div class="template-card">
+                <div class="template-icon">🏆</div>
+                <h3>Competition Template</h3>
+                <p>Announce competitions with prizes and deadlines</p>
+                <a href="./templates/competition_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+
+            <div class="template-card">
+                <div class="template-icon">💰</div>
+                <h3>Fee Reminder Template</h3>
+                <p>Track fee payments and send reminders</p>
+                <a href="./templates/fee_reminder_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+
+            <div class="template-card">
+                <div class="template-icon">📚</div>
+                <h3>Library Template</h3>
+                <p>Manage book issues and returns</p>
+                <a href="./templates/library_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+
+            <div class="template-card">
+                <div class="template-icon">🎉</div>
+                <h3>Event Template</h3>
+                <p>Schedule and announce school events</p>
+                <a href="./templates/event_template.csv" download class="download-btn">📥 Download CSV</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>📖 How to Use Templates</h3>
+            <ol style="text-align: left; max-width: 600px; margin: 1rem auto;">
+                <li>Click the download button for the template you need</li>
+                <li>Open the CSV file in Microsoft Excel or Google Sheets</li>
+                <li>Fill in your data (don't change column names)</li>
+                <li>Save the file</li>
+                <li>Upload to the system through Teacher Dashboard</li>
+            </ol>
+            <p style="margin-top: 2rem;"><strong>Made by Kushagra Tiwari</strong></p>
+            <p>KV Etawah WhatsApp Automation System</p>
+        </div>
+    </div>
+</body>
+
+</html>

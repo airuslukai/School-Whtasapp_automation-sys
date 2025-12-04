@@ -1,0 +1,6 @@
+Student Name,Roll No,Class,Fee Type,Amount,Due Date,Status,Payment Mode
+Rahul Kumar,101,6A,Tuition Fee,5000,20-12-2024,Pending,Online/Cash
+Priya Sharma,102,6A,Tuition Fee,5000,20-12-2024,Paid,Online
+Amit Singh,103,6A,Tuition Fee,5000,20-12-2024,Pending,Cash
+Neha Gupta,104,6A,Exam Fee,500,15-12-2024,Paid,Online
+Rohan Verma,105,6A,Transport Fee,2000,20-12-2024,Pending,Cash

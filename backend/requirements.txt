@@ -1,0 +1,11 @@
+flask
+Flask-PyMongo
+pymongo
+requests
+pandas
+openpyxl
+python-dotenv
+google-generativeai
+flask-login
+werkzeug
+gunicorn
